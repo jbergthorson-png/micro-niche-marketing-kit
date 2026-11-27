@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Micro-Niche Marketing Kit Hub</title>
+    <style>
+        :root {
+            --primary-color: #0077b6; /* Professional Blue */
+            --secondary-color: #00b4d8; /* Lighter Blue */
+            --background-color: #f4f7f6;
+            --card-color: #ffffff;
+            --text-color: #333;
+            --shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+        }
+        .niche-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .tab-button {
+            background-color: var(--card-color);
+            border: 1px solid var(--secondary-color);
+            color: var(--text-color);
+            padding: 12px 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+        .tab-button:hover {
+            background-color: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        .tab-button.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow);
+        }
+        .content-container {
+            background-color: var(--card-color);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        .template-header {
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .template-header h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+        #content-display p {
+            margin-bottom: 15px;
+        }
+        .template-box {
+            border: 2px dashed var(--secondary-color);
+            padding: 20px;
+            background-color: #f9fcff;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            margin-top: 20px;
+            font-family: monospace;
+            font-size: 0.95em;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🛠️ Micro-Niche Marketing Kit</h1>
+    <p>Zero-effort templates designed to turn local searches into lucrative bookings.</p>
+</header>
+
+<div class="niche-tabs" id="tab-buttons"></div>
+
+<div class="content-container">
+    <div class="template-header">
+        <h2 id="template-title">Select a Niche to View</h2>
+        <p id="description-text">Click a niche tab above to load a complete, conversion-optimized marketing template and description tailored to your specific trade.</p>
+    </div>
+    <div id="content-display"></div>
+</div>
+
+<script>
+    const niches = {
+        "plumbers": {
+            name: "💧 Local Plumbing & HVAC",
+            description: "Focuses on problem-solving, not just repair. This template targets proactive maintenance and high-value, emergency service inquiries. Excellent for establishing trust and authority.",
+            template: "🎯 Target: High-Value Emergency Inquiry\\n\\nIs your system holding you back? 🌊\\n\\nDon't wait for a minor leak to become a major, costly disaster. As a local specialist, I focus on proactive inspections—catching problems *before* they cause stress and huge bills.\\n\\n🛠️ **My Expertise:** Advanced drain cleaning, leak detection, and preventive maintenance.\\n✅ **Benefit to You:** Peace of mind and guaranteed system longevity.\\n\\n➡️ DM me today for a transparent, no-obligation assessment. #LocalPlumber #HomeSafety"
+        },
+        "electricians": {
+            name: "⚡️ Residential Electricians",
+            description: "Focuses on safety and upgrades. Targets homeowners worried about aging infrastructure or needing modern, energy-efficient installations (e.g., EV charging, smart homes).",
+            template: "🏠 **Is your wiring keeping up with modern life?** 🔌\\n\\nOld systems don't handle the demands of today (EV chargers, smart security, etc.). Don't risk safety or efficiency!\\n\\nI specialize in fully compliant, modern electrical upgrades. We make your home safer, smarter, and more efficient.\\n\\n✨ **My Service:** Electrical audits, panel upgrades, and smart home integration.\\n📞 Call today for a detailed safety assessment. #Electrician #HomeSafety"
+        },
+        "woodworkers": {
+            name: "🔨 Custom Woodworking & Artisans",
+            description: "Focuses on craftsmanship and bespoke design. Targets clients seeking high-end, custom furniture or built-in solutions, positioning the artisan as a designer, not just a carpenter.",
+            template: "✨ **Your Vision, Handcrafted.** \\n\\nTired of mass-produced furniture? I turn raw timber into bespoke heirlooms designed exactly for your space. Whether it's a custom kitchen island or unique shelving, quality is in the details.\\n\\n📐 **Process:** Design consultation > Material selection > Master Craftsmanship.\\n🌳 **Benefit:** A functional centerpiece that tells your story.\\n\\nLet's design something extraordinary. Send a DM to start your project. #CustomFurniture #Artisan"
+        }
+        // Future niches (e.g., Landscapers, Cleaners, etc.) can be added here easily.
+    };
+
+    const tabButtonsContainer = document.getElementById('tab-buttons');
+    const templateTitle = document.getElementById('template-title');
+    const descriptionText = document.getElementById('description-text');
+    const contentDisplay = document.getElementById('content-display');
+
+    // Function to render a tab and handle click event
+    function renderTabs() {
+        Object.keys(niches).forEach(key => {
+            const niche = niches[key];
+            const button = document.createElement('button');
+            button.className = 'tab-button';
+            button.textContent = niche.name;
+            button.setAttribute('data-niche', key);
+            button.addEventListener('click', () => loadNiche(key));
+            tabButtonsContainer.appendChild(button);
+        });
+    }
+
+    // Function to load content when a tab is clicked
+    function loadNiche(nicheKey) {
+        const nicheData = niches[nicheKey];
+
+        // Update active button styling
+        document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+        document.querySelector(`.tab-button[data-niche="${nicheKey}"]`).classList.add('active');
+
+        // Update content
+        templateTitle.textContent = nicheData.name;
+        descriptionText.textContent = nicheData.description;
+        contentDisplay.innerHTML = `
+            <div class="template-header">
+                <h3>Marketing Template: ${nicheData.name}</h3>
+            </div>
+            <p><strong>Template Description:</strong> This template is designed to be highly clickable and results-oriented. It moves the conversation away from mere price discussions and focuses on the value, safety, or aesthetic benefit the client receives, positioning you as an expert solution provider.</p>
+            <div class="template-box">${nicheData.template}</div>
+        `;
+    }
+
+    // Initialize the application
+    renderTabs();
+    if (Object.keys(niches).length > 0) {
+        loadNiche(Object.keys(niches)[0]);
+    }
+</script>
+</body>
+</html>
