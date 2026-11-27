@@ -1,7 +1,7 @@
 # Local Plumbers & Tradesmen Launch Kit
 
 ## Product Overview
-This kit provides a complete, zero-effort marketing infrastructure for local tradesmen to look professional online and attract more high-paying jobs.
+This kit provides a complete, zero-effort marketing infrastructure specifically tailored for local tradesmen (plumbers, electricians, HVAC) to look professional online and attract more high-paying jobs on platforms like Gumroad.
 
 ## Target Audience
 Independent, skilled service providers (e.g., plumbers, electricians) who do not have the time or expertise to manage a website or social media presence.
